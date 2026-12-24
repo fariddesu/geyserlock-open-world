@@ -1,8 +1,12 @@
 # GEYSERLOCK
 
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/fariddesu/geyserlock-open-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/fariddesu/geyserlock-open-world/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
 **GEYSERLOCK — Cap vents on foot to reroute geothermal steam ramps & flood valley roads · 6 relays · 12 landmarks · 5 basin biomes · 6x6 rover + foot**
 
-An original 3D offline open-world geothermal expedition game built for `make.fun` (`best-open-world-game-20261224-0000`).
+An original 3D offline open-world geothermal expedition game built for [make.fun — Make the best open world game](https://make.fun/bounty/best-open-world-game-20261224-0000) (`best-open-world-game-20261224-0000`).
 
 ## Core Systemic Trade-Off
 Drive your canary-yellow 6×6 survey rover across a sunlit volcanic prism caldera, park on solid basalt, and step out **on foot** along wooden ranger boardwalks to cap erupting geothermal brass valves. Every capped vent powers a basin relay tower and energizes an angled basalt **steam-ramp shortcut**—while diverting underground pressure to **flood low valley roads with scalding turquoise runoff**.
