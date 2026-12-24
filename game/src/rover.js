@@ -227,13 +227,13 @@ export function createRover(scene, textures) {
       }
       const life = (p.phase + elapsed * 1.45) % 1;
       p.sprite.position.set(
-        Math.sin(p.phase * 14) * 0.85,
-        2.35 + life * (3.8 + steamStrength * 3.2),
-        2.15 - life * (2.6 + Math.abs(state.speed) * 0.14),
+        -1.35 - life * 1.6 + Math.sin(p.phase * 14) * 0.45,
+        2.15 + life * (2.6 + steamStrength * 2.2),
+        2.55 - life * (1.8 + Math.abs(state.speed) * 0.12),
       );
-      const s = 1.0 + life * (2.8 + steamStrength * 2.5);
+      const s = 0.85 + life * (2.1 + steamStrength * 1.8);
       p.sprite.scale.set(s, s, 1);
-      p.sprite.material.opacity = steamStrength * 0.86 * Math.sin(life * Math.PI);
+      p.sprite.material.opacity = steamStrength * 0.78 * Math.sin(life * Math.PI);
     }
   }
 

@@ -217,11 +217,11 @@ export function sampleTerrainColor(x, z, h) {
     col.lerp(ringCol, blend);
   }
 
-  // Snow-dusted high caldera summits with sunlit rock striations
+  // Snow-dusted high caldera summits with organic alpine rock drift (no horizontal banding)
   if (r > 165 && h > 29) {
-    const strata = 0.82 + 0.18 * Math.sin(h * 0.55 + x * 0.05);
-    const snow = smoothstep(29, 44, h) * strata;
-    col.lerp(new THREE.Color('#e9f1f7'), snow * 0.82);
+    const ridgeNoise = 0.88 + 0.12 * Math.sin(x * 0.045 + z * 0.038) * Math.cos(z * 0.052 - x * 0.025);
+    const snow = smoothstep(29, 46, h) * ridgeNoise;
+    col.lerp(new THREE.Color('#ebf2f8'), snow * 0.84);
   }
 
   // Packed ochre-brown safe perimeter dirt road
