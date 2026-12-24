@@ -1,0 +1,6 @@
+out/
+out-run1/
+out-run2/
+_tmp/
+*.tar.gz
+.DS_Store
