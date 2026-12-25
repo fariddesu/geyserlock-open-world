@@ -25,33 +25,37 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.08;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#6db8eb');
-scene.fog = new THREE.FogExp2('#c4e5f7', 0.00185);
+scene.fog = new THREE.FogExp2('#bce0f6', 0.00175);
 
 const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.5, 900);
 
-// Crisp daylight sun casting sharp angled shadows + warm basin bounce light
-const hemiLight = new THREE.HemisphereLight('#c8e8ff', '#8f6b47', 0.72);
+// Rich 3-point alpine daylight rig: warm golden sun (4K shadows) + luminous sky bounce + alpine-blue shadow fill
+const hemiLight = new THREE.HemisphereLight('#c4e6ff', '#8f755a', 1.05);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight('#fff7df', 2.05);
-sunLight.position.set(-130, 155, 110);
+const sunLight = new THREE.DirectionalLight('#fff6de', 2.3);
+sunLight.position.set(-145, 138, 105);
 sunLight.castShadow = true;
-sunLight.shadow.mapSize.width = 2048;
-sunLight.shadow.mapSize.height = 2048;
+sunLight.shadow.mapSize.width = 4096;
+sunLight.shadow.mapSize.height = 4096;
 sunLight.shadow.camera.near = 20;
-sunLight.shadow.camera.far = 520;
+sunLight.shadow.camera.far = 540;
 const shadowExtent = 210;
 sunLight.shadow.camera.left = -shadowExtent;
 sunLight.shadow.camera.right = shadowExtent;
 sunLight.shadow.camera.top = shadowExtent;
 sunLight.shadow.camera.bottom = -shadowExtent;
-sunLight.shadow.bias = -0.0005;
+sunLight.shadow.bias = -0.00035;
 scene.add(sunLight);
+
+const coolFillLight = new THREE.DirectionalLight('#9ad0ff', 0.62);
+coolFillLight.position.set(140, 88, -115);
+scene.add(coolFillLight);
 
 // Build modular 3D world
 const textures = createTextures();
@@ -60,7 +64,7 @@ const geysers = createGeyserNetwork(scene, textures, terrainData);
 const landmarks = buildLandmarks(scene, textures);
 const wildlife = createWildlife(scene, textures);
 const rover = createRover(scene, textures);
-const explorer = createExplorer(scene);
+const explorer = createExplorer(scene, textures);
 const minimap = createMinimap(document.getElementById('minimap'));
 const hud = createHud();
 const audio = createAudio();

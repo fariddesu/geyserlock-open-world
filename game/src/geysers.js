@@ -112,15 +112,17 @@ export function createGeyserNetwork(scene, textures, terrainData) {
     });
   }
 
-  // Build 4 angled basalt Steam-Ramp shortcuts with hazard stripes and updraft steam jets
+  // Build 4 angled basalt Steam-Ramp shortcuts with steel tread ribs, copper steam pipes, and updraft jets
   const rampMat = new THREE.MeshStandardMaterial({
     map: textures.basalt,
-    color: '#5a606c',
-    roughness: 0.78,
+    color: '#676e7c',
+    roughness: 0.76,
   });
+  const steelMat = new THREE.MeshStandardMaterial({ color: '#2b323b', metalness: 0.58, roughness: 0.42 });
+  const copperPipeMat = new THREE.MeshStandardMaterial({ map: textures.copper, metalness: 0.62, roughness: 0.32 });
   const stripeMat = new THREE.MeshStandardMaterial({
     map: textures.hazard,
-    roughness: 0.45,
+    roughness: 0.44,
   });
 
   for (const sr of STEAM_RAMPS) {
@@ -129,27 +131,40 @@ export function createGeyserNetwork(scene, textures, terrainData) {
     rGroup.position.set(sr.x, ry, sr.z);
     rGroup.rotation.y = sr.yaw;
 
-    // Solid grounded basalt abutment pedestal underneath ramp (never floats!)
-    const footing = new THREE.Mesh(new THREE.BoxGeometry(9.6, 4.2, 14.8), rampMat);
+    // Solid grounded basalt abutment pedestal underneath ramp
+    const footing = new THREE.Mesh(new THREE.BoxGeometry(9.8, 4.2, 14.8), rampMat);
     footing.position.set(0, -1.0, 0);
     footing.receiveShadow = true;
     rGroup.add(footing);
 
-    // Angled launch ramp wedge (rises smoothly toward -Z launch lip)
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(8.5, 1.4, 14.5), rampMat);
+    // Angled launch ramp deck with traction steel deck ribs
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(8.5, 1.35, 14.5), rampMat);
     deck.position.set(0, 1.5, 0);
     deck.rotation.x = 0.24;
     deck.castShadow = true;
     deck.receiveShadow = true;
     rGroup.add(deck);
 
-    // Hazard stripe side curbs
+    for (let ribZ = -5.5; ribZ <= 5.5; ribZ += 2.2) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.14, 0.42), steelMat);
+      rib.position.set(0, 2.22 - ribZ * 0.24, ribZ);
+      rib.rotation.x = 0.24;
+      rGroup.add(rib);
+    }
+
+    // Hazard stripe side curbs + copper side steam manifold pipes
     for (const side of [-4.45, 4.45]) {
-      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.7, 14.5), stripeMat);
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.72, 14.5), stripeMat);
       curb.position.set(side, 1.65, 0);
       curb.rotation.x = 0.24;
       curb.castShadow = true;
       rGroup.add(curb);
+
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 13.5, 8), copperPipeMat);
+      pipe.rotation.x = Math.PI / 2 + 0.24;
+      pipe.position.set(side * 1.12, 1.75, 0);
+      pipe.castShadow = true;
+      rGroup.add(pipe);
     }
 
     // Glowing updraft steam-boost rings & jet sprites (active when energized)
@@ -325,18 +340,21 @@ export function createGeyserNetwork(scene, textures, terrainData) {
         v.valveSpin = Math.max(0, v.valveSpin - dt * 0.9);
       }
 
-      // Uncapped vents erupt tall 85m sunlit white plumes; capped vents hiss low calm vapor
+      // Organic billowing sunlit steam clouds (varied curl & aspect, NOT straight cones!)
       const maxH = isCapped ? 7 : 86;
-      const baseScale = isCapped ? 2.0 : 4.2;
+      const baseScale = isCapped ? 2.0 : 4.6;
       for (const p of v.puffs) {
         const life = (p.phase + elapsed * (isCapped ? 0.35 : 0.44)) % 1;
         const y = 1.5 + life * maxH;
-        const driftX = Math.pow(life, 1.45) * (isCapped ? 2.5 : 15.0) + Math.sin(elapsed * 1.4 + p.phase * 12) * 1.2;
-        const driftZ = Math.pow(life, 1.45) * (isCapped ? -1.5 : -7.0);
+        const billow = Math.sin(p.phase * 23.0 + elapsed * 1.1) * (1.4 + life * (isCapped ? 1.5 : 8.5));
+        const curlZ = Math.cos(p.phase * 17.0 + elapsed * 0.85) * (1.0 + life * (isCapped ? 1.2 : 5.5));
+        const driftX = Math.pow(life, 1.38) * (isCapped ? 2.5 : 19.0) + billow;
+        const driftZ = Math.pow(life, 1.38) * (isCapped ? -1.5 : -9.0) + curlZ;
         p.sprite.position.set(driftX, y, driftZ);
-        const s = baseScale + life * (isCapped ? 3.2 : 14.5);
-        p.sprite.scale.set(s, s, 1);
-        p.sprite.material.opacity = (isCapped ? 0.28 : 0.72) * Math.sin(life * Math.PI);
+        const jitter = 0.84 + 0.32 * Math.sin(p.phase * 31.0);
+        const s = (baseScale + Math.pow(life, 0.82) * (isCapped ? 3.5 : 17.5)) * jitter;
+        p.sprite.scale.set(s * 1.16, s * 0.92, 1);
+        p.sprite.material.opacity = (isCapped ? 0.28 : 0.74) * Math.sin(life * Math.PI);
       }
     }
 
